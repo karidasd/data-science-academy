@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistical Significance Calculator — DarkAIs Data Science Academy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link ">Curriculum</a>
+            <a href="sandbox.html" class="nav-link ">📊 ML Sandbox</a>
+            <a href="calculator.html" class="nav-link active">🧮 Stats Calculator</a>
+            <a href="heatmap.html" class="nav-link ">🔥 Correlation Matrix</a>
+            <a href="sql.html" class="nav-link ">🐬 SQL Analytics</a>
+            <a href="prompts.html" class="nav-link ">🤖 DS Prompts</a>
+            <a href="downloads.html" class="nav-link ">📦 Python Scripts</a>
+            <a href="certificate.html" class="nav-link ">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')" title="Matrix Green"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')" title="Cyber Cyan"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')" title="Deep Violet"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')" title="FTMO Gold"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+            <div class="progress-badge">
+                <div class="bar"><div class="bar-fill" id="globalProgressBar" style="width: 0%;"></div></div>
+                <span id="globalProgressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-wrapper" style="padding: 30px 20px 20px;">
+        <div class="hero-content">
+            <span class="hero-tag">INFERENTIAL STATISTICS SUITE</span>
+            <h1 class="hero-title">Statistical Significance & <span class="glow">P-Value Calculator</span></h1>
+            <p class="hero-desc">Evaluate A/B test conversion rates, compute Z-scores and exact two-tailed P-values, and verify if your experimental variant achieves statistical significance.</p>
+        </div>
+    </div>
+
+    <div class="academy-container" style="max-width: 1100px;">
+        <div style="display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start;">
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px;">
+                <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--accent);">🔬 A/B Test Parameters</h3>
+                
+                <h4 style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">CONTROL GROUP (A)</h4>
+                <div style="display:flex; gap:8px; margin-bottom:12px;">
+                    <input type="number" id="ctrlVis" placeholder="Visitors" value="10000" style="width:50%; background:var(--bg-panel); color:var(--text-primary); border:1px solid var(--border); padding:8px; border-radius:var(--radius-sm);">
+                    <input type="number" id="ctrlConv" placeholder="Conversions" value="450" style="width:50%; background:var(--bg-panel); color:var(--text-primary); border:1px solid var(--border); padding:8px; border-radius:var(--radius-sm);">
+                </div>
+
+                <h4 style="font-size:12px; color:var(--accent); margin-bottom:6px;">VARIANT GROUP (B)</h4>
+                <div style="display:flex; gap:8px; margin-bottom:20px;">
+                    <input type="number" id="varVis" placeholder="Visitors" value="10000" style="width:50%; background:var(--bg-panel); color:var(--text-primary); border:1px solid var(--border); padding:8px; border-radius:var(--radius-sm);">
+                    <input type="number" id="varConv" placeholder="Conversions" value="560" style="width:50%; background:var(--bg-panel); color:var(--text-primary); border:1px solid var(--border); padding:8px; border-radius:var(--radius-sm);">
+                </div>
+
+                <button id="calcStatsBtn" class="btn btn-primary" style="width: 100%;">🧮 Compute Significance</button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+                    <div class="stat-card" style="padding: 14px;">
+                        <div class="stat-info"><p>Relative Uplift</p><h4 id="statUplift" style="color:var(--accent); font-size:18px;">+24.44%</h4></div>
+                    </div>
+                    <div class="stat-card" style="padding: 14px;">
+                        <div class="stat-info"><p>Z-Score</p><h4 id="statZScore" style="color:var(--cyan); font-size:18px;">3.52</h4></div>
+                    </div>
+                    <div class="stat-card" style="padding: 14px;">
+                        <div class="stat-info"><p>P-Value (Two-Tailed)</p><h4 id="statPVal" style="color:var(--accent); font-size:18px;">0.00043</h4></div>
+                    </div>
+                </div>
+
+                <div class="callout success" id="significanceVerdict">
+                    <div class="callout-title">✓ STATISTICALLY SIGNIFICANT (p < 0.05)</div>
+                    <p style="font-size:13.5px; margin:0;">Variant B demonstrates a true measurable improvement with 99.96% confidence. The null hypothesis H0 is rejected.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="js/academy.js"></script>
+    <script>
+        function calcABTest() {
+            const nA = parseFloat(document.getElementById('ctrlVis').value) || 10000;
+            const cA = parseFloat(document.getElementById('ctrlConv').value) || 450;
+            const nB = parseFloat(document.getElementById('varVis').value) || 10000;
+            const cB = parseFloat(document.getElementById('varConv').value) || 560;
+
+            const pA = cA / nA;
+            const pB = cB / nB;
+            const uplift = ((pB - pA) / pA) * 100;
+
+            const pPool = (cA + cB) / (nA + nB);
+            const se = Math.sqrt(pPool * (1 - pPool) * (1/nA + 1/nB));
+            const z = (pB - pA) / se;
+            const pVal = 2 * (1 - (0.5 * (1 + erf(Math.abs(z) / Math.SQRT2))));
+
+            document.getElementById('statUplift').innerText = (uplift >= 0 ? '+' : '') + uplift.toFixed(2) + '%';
+            document.getElementById('statZScore').innerText = z.toFixed(2);
+            document.getElementById('statPVal').innerText = pVal < 0.0001 ? '< 0.0001' : pVal.toFixed(5);
+
+            const v = document.getElementById('significanceVerdict');
+            if (pVal < 0.05) {
+                v.className = 'callout success';
+                v.innerHTML = '<div class="callout-title">✓ STATISTICALLY SIGNIFICANT (p < 0.05)</div><p style="font-size:13.5px; margin:0;">Variant B demonstrates a true measurable improvement. Reject H0.</p>';
+            } else {
+                v.className = 'callout warning';
+                v.innerHTML = '<div class="callout-title">⚠️ NOT STATISTICALLY SIGNIFICANT (p >= 0.05)</div><p style="font-size:13.5px; margin:0;">Observed difference could be random sampling noise. Fail to reject H0.</p>';
+            }
+            playSound('ds');
+        }
+
+        function erf(x) {
+            const a1 =  0.254829592, a2 = -0.284496736, a3 =  1.421413741, a4 = -1.453152027, a5 =  1.061405429, p =  0.3275911;
+            const sign = (x >= 0) ? 1 : -1;
+            x = Math.abs(x);
+            const t = 1.0 / (1.0 + p * x);
+            const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+            return sign * y;
+        }
+
+        document.getElementById('calcStatsBtn').addEventListener('click', calcABTest);
+        ['ctrlVis', 'ctrlConv', 'varVis', 'varConv'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcABTest);
+        });
+        document.addEventListener('DOMContentLoaded', calcABTest);
+    </script>
+</body>
+</html>

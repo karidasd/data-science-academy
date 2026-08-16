@@ -1,0 +1,13 @@
+{
+  "name": "darkais-data-science-academy",
+  "version": "1.0.0",
+  "description": "Institutional Data Science & Machine Learning Academy",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

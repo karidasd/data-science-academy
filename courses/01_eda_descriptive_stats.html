@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 01: Exploratory Data Analysis & Descriptive Statistics — DarkAIs Data Science Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo">
+            <a href="../index.html">
+                <h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="../index.html" class="nav-link ">Curriculum</a>
+            <a href="../sandbox.html" class="nav-link ">📊 ML Sandbox</a>
+            <a href="../calculator.html" class="nav-link ">🧮 Stats Calculator</a>
+            <a href="../heatmap.html" class="nav-link ">🔥 Correlation Matrix</a>
+            <a href="../sql.html" class="nav-link ">🐬 SQL Analytics</a>
+            <a href="../prompts.html" class="nav-link ">🤖 DS Prompts</a>
+            <a href="../downloads.html" class="nav-link ">📦 Python Scripts</a>
+            <a href="../certificate.html" class="nav-link ">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')" title="Matrix Green"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')" title="Cyber Cyan"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')" title="Deep Violet"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')" title="FTMO Gold"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+            <div class="progress-badge">
+                <div class="bar"><div class="bar-fill" id="globalProgressBar" style="width: 0%;"></div></div>
+                <span id="globalProgressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="lesson-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="lesson-sidebar">
+            <div class="sidebar-title">DATA SCIENCE CURRICULUM</div>
+            <ul class="sidebar-menu">
+                
+                    <li class="sidebar-item active" data-sidebar-id="01">
+                        <a href="01_eda_descriptive_stats.html"><span class="num">01</span> Exploratory Data Analysis & Descriptive Statistics</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="02">
+                        <a href="02_inferential_hypothesis.html"><span class="num">02</span> Inferential Statistics, P-Values & Hypothesis Testing</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="03">
+                        <a href="03_feature_engineering_scaling.html"><span class="num">03</span> Feature Engineering, Imputation & Transformations</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="04">
+                        <a href="04_linear_polynomial_regression.html"><span class="num">04</span> Linear & Polynomial Regression (OLS Derivations)</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="05">
+                        <a href="05_regularization_bias_variance.html"><span class="num">05</span> Regularization (Ridge, Lasso) & Bias-Variance Tradeoff</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="06">
+                        <a href="06_logistic_classification_metrics.html"><span class="num">06</span> Logistic Regression, ROC-AUC & Classification Metrics</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="07">
+                        <a href="07_trees_random_forests.html"><span class="num">07</span> Decision Trees, Information Gain & Random Forests</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="08">
+                        <a href="08_gradient_boosting_xgboost.html"><span class="num">08</span> Gradient Boosting Machines, XGBoost & LightGBM</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="09">
+                        <a href="09_unsupervised_clustering_kmeans.html"><span class="num">09</span>  K-Means & DBSCAN</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="10">
+                        <a href="10_dimensionality_reduction_pca.html"><span class="num">10</span>  PCA, SVD & Manifolds</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="11">
+                        <a href="11_time_series_forecasting.html"><span class="num">11</span> Time Series Forecasting (ARIMA & Stationarity)</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="12">
+                        <a href="12_mlops_pipelines_deployment.html"><span class="num">12</span> MLOps Pipelines, Model Drift & Production Serving</a>
+                    </li>
+                
+            </ul>
+        </aside>
+
+        <!-- Main Lesson Content -->
+        <main class="lesson-main">
+            <div class="breadcrumbs">
+                <a href="../index.html">Academy</a> <span>/</span>
+                <a href="../index.html#part1">Data Science Curriculum</a> <span>/</span>
+                <span>Course 01</span>
+            </div>
+
+            <div class="lesson-header">
+                <div class="lesson-meta">
+                    <span class="lesson-module-tag">MODULE 01</span>
+                    <span class="lesson-time">⏱️ 15-22 MIN READ</span>
+                </div>
+                <h1 class="lesson-title">Exploratory Data Analysis & Descriptive Statistics</h1>
+                <p class="lesson-lead">Understand variance, kurtosis, skewness, and IQR outlier detection across continuous and discrete random variables.</p>
+            </div>
+
+            <div class="lesson-body">
+                
+            <h2>1. Measures of Central Tendency & Dispersion</h2>
+            <p>For a sample dataset \(X = \{x_1, x_2, \dots, x_n\}\), the sample variance \(s^2\) and standard deviation \(s\) use Bessel's correction (\(n - 1\)) to eliminate sample bias:</p>
+            <p style="text-align:center; font-family:'JetBrains Mono'; font-size:16px; color:#00E676; margin:16px 0;">
+                \[ \bar{x} = \frac{1}{n} \sum_{i=1}^n x_i, \quad s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i - \bar{x})^2 \]
+            </p>
+
+            <h2>2. Skewness & Kurtosis (Higher-Order Moments)</h2>
+            <ul>
+                <li><strong>Skewness (3rd Moment):</strong> Measures distributional asymmetry: \(\gamma_1 = \mathbb{E}\left[\left(\frac{X - \mu}{\sigma}\right)^3\right]\). Positive skew indicates a heavy right tail.</li>
+                <li><strong>Kurtosis (4th Moment):</strong> Measures tail heaviness and outlier propensity: \(\text{Kurt} = \mathbb{E}\left[\left(\frac{X - \mu}{\sigma}\right)^4\right]\). Leptokurtic distributions (excess kurtosis > 0) feature fat tails.</li>
+            </ul>
+
+            <h2>3. Interquartile Range (IQR) Outlier Rule</h2>
+            <p>John Tukey's robust outlier detection rule identifies points outside \([Q_1 - 1.5 \cdot \text{IQR}, \, Q_3 + 1.5 \cdot \text{IQR}]\), where \(\text{IQR} = Q_3 - Q_1\).</p>
+        
+            </div>
+
+            <!-- Quiz Box -->
+            <div class="quiz-container" id="quizBox" data-lesson-id="01">
+                <div class="quiz-header">
+                    <h3 class="quiz-title">🎯 Module Mastery Certification Quiz</h3>
+                    <span style="font-size:11px; color:var(--accent);" class="mono">+100 XP</span>
+                </div>
+                <div class="quiz-question">Why does sample variance divide by (n - 1) instead of n (Bessel's correction)?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option">To correct for the fact that sample mean underestimates the true population variance.</div><div class="quiz-option">To prevent division by zero when n = 0.</div><div class="quiz-option">To convert the variance into a percentage.</div><div class="quiz-option">To make the calculation run faster on CPUs.</div>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="btn btn-primary" id="quizSubmitBtn" style="width:100%;" disabled>Submit Answer</button>
+            </div>
+
+            <div class="lesson-nav-footer">
+                <a href="../index.html" class="btn btn-outline">← Previous</a>
+                <a href="02_inferential_hypothesis.html" class="btn btn-primary">Next Module →</a>
+            </div>
+        </main>
+    </div>
+
+    
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="../js/academy.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setupQuiz(0, "Dividing by n creates a biased estimator that systematically underestimates population variance. Using (n - 1) degrees of freedom yields an unbiased estimator.", "01");
+        });
+    </script>
+</body>
+</html>

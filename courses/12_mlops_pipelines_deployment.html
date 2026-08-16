@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 12: MLOps Pipelines, Model Drift & Production Serving — DarkAIs Data Science Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo">
+            <a href="../index.html">
+                <h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="../index.html" class="nav-link ">Curriculum</a>
+            <a href="../sandbox.html" class="nav-link ">📊 ML Sandbox</a>
+            <a href="../calculator.html" class="nav-link ">🧮 Stats Calculator</a>
+            <a href="../heatmap.html" class="nav-link ">🔥 Correlation Matrix</a>
+            <a href="../sql.html" class="nav-link ">🐬 SQL Analytics</a>
+            <a href="../prompts.html" class="nav-link ">🤖 DS Prompts</a>
+            <a href="../downloads.html" class="nav-link ">📦 Python Scripts</a>
+            <a href="../certificate.html" class="nav-link ">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')" title="Matrix Green"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')" title="Cyber Cyan"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')" title="Deep Violet"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')" title="FTMO Gold"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+            <div class="progress-badge">
+                <div class="bar"><div class="bar-fill" id="globalProgressBar" style="width: 0%;"></div></div>
+                <span id="globalProgressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="lesson-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="lesson-sidebar">
+            <div class="sidebar-title">DATA SCIENCE CURRICULUM</div>
+            <ul class="sidebar-menu">
+                
+                    <li class="sidebar-item " data-sidebar-id="01">
+                        <a href="01_eda_descriptive_stats.html"><span class="num">01</span> Exploratory Data Analysis & Descriptive Statistics</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="02">
+                        <a href="02_inferential_hypothesis.html"><span class="num">02</span> Inferential Statistics, P-Values & Hypothesis Testing</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="03">
+                        <a href="03_feature_engineering_scaling.html"><span class="num">03</span> Feature Engineering, Imputation & Transformations</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="04">
+                        <a href="04_linear_polynomial_regression.html"><span class="num">04</span> Linear & Polynomial Regression (OLS Derivations)</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="05">
+                        <a href="05_regularization_bias_variance.html"><span class="num">05</span> Regularization (Ridge, Lasso) & Bias-Variance Tradeoff</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="06">
+                        <a href="06_logistic_classification_metrics.html"><span class="num">06</span> Logistic Regression, ROC-AUC & Classification Metrics</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="07">
+                        <a href="07_trees_random_forests.html"><span class="num">07</span> Decision Trees, Information Gain & Random Forests</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="08">
+                        <a href="08_gradient_boosting_xgboost.html"><span class="num">08</span> Gradient Boosting Machines, XGBoost & LightGBM</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="09">
+                        <a href="09_unsupervised_clustering_kmeans.html"><span class="num">09</span>  K-Means & DBSCAN</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="10">
+                        <a href="10_dimensionality_reduction_pca.html"><span class="num">10</span>  PCA, SVD & Manifolds</a>
+                    </li>
+                
+                    <li class="sidebar-item " data-sidebar-id="11">
+                        <a href="11_time_series_forecasting.html"><span class="num">11</span> Time Series Forecasting (ARIMA & Stationarity)</a>
+                    </li>
+                
+                    <li class="sidebar-item active" data-sidebar-id="12">
+                        <a href="12_mlops_pipelines_deployment.html"><span class="num">12</span> MLOps Pipelines, Model Drift & Production Serving</a>
+                    </li>
+                
+            </ul>
+        </aside>
+
+        <!-- Main Lesson Content -->
+        <main class="lesson-main">
+            <div class="breadcrumbs">
+                <a href="../index.html">Academy</a> <span>/</span>
+                <a href="../index.html#part1">Data Science Curriculum</a> <span>/</span>
+                <span>Course 12</span>
+            </div>
+
+            <div class="lesson-header">
+                <div class="lesson-meta">
+                    <span class="lesson-module-tag">MODULE 12</span>
+                    <span class="lesson-time">⏱️ 15-22 MIN READ</span>
+                </div>
+                <h1 class="lesson-title">MLOps Pipelines, Model Drift & Production Serving</h1>
+                <p class="lesson-lead">Deploy robust scikit-learn ColumnTransformer pipelines, track experiments with MLflow, and detect data drift using Kolmogorov-Smirnov tests.</p>
+            </div>
+
+            <div class="lesson-body">
+                
+            <h2>1. Production Scikit-Learn Pipelines</h2>
+            <p>Prevent data leakage between train and test splits by encapsulating imputers, scalers, and estimators into an atomic \(\text{Pipeline}\):</p>
+            <p style="text-align:center; font-family:'JetBrains Mono'; color:#00E676; margin:12px 0;">
+                \[ \text{Pipeline}\big([(\text{'impute'}, \text{SimpleImputer}()), (\text{'scale'}, \text{StandardScaler}()), (\text{'model'}, \text{XGBClassifier}())]\big) \]
+            </p>
+
+            <h2>2. Detecting Data Drift & Concept Drift</h2>
+            <ul>
+                <li><strong>Data Drift (Covariate Shift):</strong> Input distribution \(P(X)\) shifts over time. Detected via the **Kolmogorov-Smirnov (KS) test** or Population Stability Index (PSI).</li>
+                <li><strong>Concept Drift:</strong> The underlying relationship \(P(Y \mid X)\) changes (e.g. consumer behavior shift post-event).</li>
+            </ul>
+        
+            </div>
+
+            <!-- Quiz Box -->
+            <div class="quiz-container" id="quizBox" data-lesson-id="12">
+                <div class="quiz-header">
+                    <h3 class="quiz-title">🎯 Module Mastery Certification Quiz</h3>
+                    <span style="font-size:11px; color:var(--accent);" class="mono">+100 XP</span>
+                </div>
+                <div class="quiz-question">What is the critical reason for fitting transformers (e.g. StandardScaler) strictly on the Training set and never on the full dataset?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option">To prevent Data Leakage, ensuring test data statistics (mean, variance) do not contaminate the training process.</div><div class="quiz-option">Because test datasets cannot be processed by Python.</div><div class="quiz-option">To speed up execution by 2x.</div><div class="quiz-option">Because StandardScaler crashes on test splits.</div>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="btn btn-primary" id="quizSubmitBtn" style="width:100%;" disabled>Submit Answer</button>
+            </div>
+
+            <div class="lesson-nav-footer">
+                <a href="11_time_series_forecasting.html" class="btn btn-outline">← Previous</a>
+                <a href="../certificate.html" class="btn btn-primary">Next Module →</a>
+            </div>
+        </main>
+    </div>
+
+    
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="../js/academy.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setupQuiz(0, "Fitting transformers on the full dataset leaks future test set information into training statistics, creating overly optimistic validation metrics.", "12");
+        });
+    </script>
+</body>
+</html>

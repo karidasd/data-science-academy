@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science & Statistics Dictionary — DarkAIs Data Science Academy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link ">Curriculum</a>
+            <a href="sandbox.html" class="nav-link ">📊 ML Sandbox</a>
+            <a href="calculator.html" class="nav-link ">🧮 Stats Calculator</a>
+            <a href="heatmap.html" class="nav-link ">🔥 Correlation Matrix</a>
+            <a href="sql.html" class="nav-link ">🐬 SQL Analytics</a>
+            <a href="prompts.html" class="nav-link ">🤖 DS Prompts</a>
+            <a href="downloads.html" class="nav-link ">📦 Python Scripts</a>
+            <a href="certificate.html" class="nav-link ">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')" title="Matrix Green"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')" title="Cyber Cyan"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')" title="Deep Violet"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')" title="FTMO Gold"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+            <div class="progress-badge">
+                <div class="bar"><div class="bar-fill" id="globalProgressBar" style="width: 0%;"></div></div>
+                <span id="globalProgressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-wrapper" style="padding: 30px 20px 20px;">
+        <div class="hero-content">
+            <span class="hero-tag">INSTITUTIONAL STATISTICS LEXICON</span>
+            <h1 class="hero-title">Data Science & Statistics <span class="glow">Dictionary</span></h1>
+            <p class="hero-desc">Over 40+ rigorous definitions covering Descriptive/Inferential Statistics, Machine Learning Algorithms, and MLOps.</p>
+        </div>
+    </div>
+
+    <div class="academy-container" style="max-width: 1000px;">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="stat-card" style="flex-direction:column; align-items:start;"><h4 style="color:var(--accent);">P-Value</h4><p>The probability of obtaining test results at least as extreme as the results actually observed, assuming that the null hypothesis is correct.</p></div>
+            <div class="stat-card" style="flex-direction:column; align-items:start;"><h4 style="color:var(--accent);">XGBoost (Extreme Gradient Boosting)</h4><p>An optimized distributed gradient boosting library using 2nd-order Taylor expansions to build sequential decision tree ensembles.</p></div>
+            <div class="stat-card" style="flex-direction:column; align-items:start;"><h4 style="color:var(--accent);">PCA (Principal Component Analysis)</h4><p>An orthogonal linear transformation that converts data into a new coordinate system of uncorrelated principal components capturing maximal variance.</p></div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="js/academy.js"></script>
+</body>
+</html>

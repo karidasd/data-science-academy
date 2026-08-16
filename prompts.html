@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Prompts Vault — DarkAIs Data Science Academy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link ">Curriculum</a>
+            <a href="sandbox.html" class="nav-link ">📊 ML Sandbox</a>
+            <a href="calculator.html" class="nav-link ">🧮 Stats Calculator</a>
+            <a href="heatmap.html" class="nav-link ">🔥 Correlation Matrix</a>
+            <a href="sql.html" class="nav-link ">🐬 SQL Analytics</a>
+            <a href="prompts.html" class="nav-link active">🤖 DS Prompts</a>
+            <a href="downloads.html" class="nav-link ">📦 Python Scripts</a>
+            <a href="certificate.html" class="nav-link ">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')" title="Matrix Green"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')" title="Cyber Cyan"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')" title="Deep Violet"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')" title="FTMO Gold"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+            <div class="progress-badge">
+                <div class="bar"><div class="bar-fill" id="globalProgressBar" style="width: 0%;"></div></div>
+                <span id="globalProgressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-wrapper" style="padding: 30px 20px 20px;">
+        <div class="hero-content">
+            <span class="hero-tag">AI ANALYTICS PROMPTS</span>
+            <h1 class="hero-title">Data Science & ML <span class="glow">Prompts Vault</span></h1>
+            <p class="hero-desc">Expert-crafted prompt engineering templates for automated exploratory data analysis, feature engineering pipelines, and hyperparameter tuning with Optuna.</p>
+        </div>
+    </div>
+
+    <div class="academy-container" style="max-width: 1100px;">
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <h3>📊 Automated Scikit-Learn Pipeline & ColumnTransformer</h3>
+                <button class="btn btn-primary" onclick="copyCode(this)">COPY PROMPT</button>
+            </div>
+            <div class="prompt-body">You are a Senior Machine Learning Engineer.
+Build a production-grade Scikit-Learn Pipeline in Python.
+
+REQUIREMENTS:
+1. Use ColumnTransformer to process numeric features (SimpleImputer + StandardScaler) and categorical features (OneHotEncoder).
+2. Attach an XGBClassifier estimator with early stopping and Optuna Bayesian optimization.
+3. Include stratified 5-fold cross-validation and output ROC-AUC / F1 metrics.</div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="js/academy.js"></script>
+</body>
+</html>

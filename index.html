@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkAIs Data Science Academy — Statistics, Machine Learning & MLOps</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">Curriculum</a>
+            <a href="sandbox.html" class="nav-link ">📊 ML Sandbox</a>
+            <a href="calculator.html" class="nav-link ">🧮 Stats Calculator</a>
+            <a href="heatmap.html" class="nav-link ">🔥 Correlation Matrix</a>
+            <a href="sql.html" class="nav-link ">🐬 SQL Analytics</a>
+            <a href="prompts.html" class="nav-link ">🤖 DS Prompts</a>
+            <a href="downloads.html" class="nav-link ">📦 Python Scripts</a>
+            <a href="certificate.html" class="nav-link ">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')" title="Matrix Green"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')" title="Cyber Cyan"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')" title="Deep Violet"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')" title="FTMO Gold"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+            <div class="progress-badge">
+                <div class="bar"><div class="bar-fill" id="globalProgressBar" style="width: 0%;"></div></div>
+                <span id="globalProgressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-wrapper">
+        <div class="hero-content">
+            <span class="hero-tag">INSTITUTIONAL STATISTICS & MACHINE LEARNING</span>
+            <h1 class="hero-title">Master Statistics, Advanced ML & <span class="glow">Production MLOps</span></h1>
+            <p class="hero-desc">An end-to-end curriculum from rigorous inferential statistics (P-Values, Hypothesis Testing) and Supervised ML (OLS, Lasso, XGBoost) to high-dimensional PCA, K-Means clustering, and automated MLOps pipelines.</p>
+            <div class="hero-actions">
+                <a href="courses/01_eda_descriptive_stats.html" class="btn btn-primary">▶ Start Course 01</a>
+                <a href="sandbox.html" class="btn btn-outline">📊 K-Means Sandbox</a>
+                <a href="heatmap.html" class="btn btn-outline">🔥 Correlation Matrix</a>
+                <a href="calculator.html" class="btn btn-outline">🧮 Stats Calculator</a>
+                <a href="sql.html" class="btn btn-outline">🐬 SQL Sandbox</a>
+                <a href="downloads.html" class="btn btn-outline">📦 Python ML Code</a>
+                <a href="certificate.html" class="btn btn-outline">🎓 Diploma</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-strip">
+        <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+                <h4>12 Modules</h4>
+                <p>Complete Curriculum</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-info">
+                <h4>ML Sandbox</h4>
+                <p>Live K-Means Canvas</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🌲</div>
+            <div class="stat-info">
+                <h4>XGBoost</h4>
+                <p>Gradient Boosting</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⚙️</div>
+            <div class="stat-info">
+                <h4>MLOps</h4>
+                <p>Production Pipelines</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="academy-container">
+        <!-- PART 1 -->
+        <section>
+            <div class="track-header">
+                <div class="track-title"><span>Part 1: Descriptive & Inferential Statistics</span><span class="track-badge">3 MODULES</span></div>
+            </div>
+            <div class="course-grid">
+                <a href="courses/01_eda_descriptive_stats.html" class="course-card" data-lesson-id="01">
+                    <div class="course-card-top"><span class="course-number">COURSE 01</span><span class="course-duration">⏱️ 14 MIN</span></div>
+                    <h3>EDA & Descriptive Statistics</h3>
+                    <p>Mean, Median, Variance, Skewness, Kurtosis, IQR outlier filtering, and probability distributions (Gaussian, Poisson, Exponential).</p>
+                    <div class="course-tags"><span class="tag">Descriptive Stats</span><span class="tag">IQR Filtering</span><span class="tag">Distributions</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/02_inferential_hypothesis.html" class="course-card" data-lesson-id="02">
+                    <div class="course-card-top"><span class="course-number">COURSE 02</span><span class="course-duration">⏱️ 18 MIN</span></div>
+                    <h3>Hypothesis Testing & P-Values</h3>
+                    <p>Null vs Alternative Hypothesis (H0/H1), Type I / Type II errors, Student's t-test, ANOVA, and Chi-Square contingency tests.</p>
+                    <div class="course-tags"><span class="tag">P-Values</span><span class="tag">Student's t-test</span><span class="tag">ANOVA</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/03_feature_engineering_scaling.html" class="course-card" data-lesson-id="03">
+                    <div class="course-card-top"><span class="course-number">COURSE 03</span><span class="course-duration">⏱️ 16 MIN</span></div>
+                    <h3>Feature Engineering & Scaling</h3>
+                    <p>StandardScaler, MinMaxScaler, Box-Cox log transformations, One-Hot / Target encoding, and KNN / MICE missing value imputation.</p>
+                    <div class="course-tags"><span class="tag">Z-Score</span><span class="tag">Box-Cox</span><span class="tag">Imputation</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 2 -->
+        <section style="margin-top: 40px;">
+            <div class="track-header">
+                <div class="track-title"><span>Part 2: Supervised Regression & Classification</span><span class="track-badge">3 MODULES</span></div>
+            </div>
+            <div class="course-grid">
+                <a href="courses/04_linear_polynomial_regression.html" class="course-card" data-lesson-id="04">
+                    <div class="course-card-top"><span class="course-number">COURSE 04</span><span class="course-duration">⏱️ 16 MIN</span></div>
+                    <h3>Linear & Polynomial Regression (OLS)</h3>
+                    <p>Closed-form Ordinary Least Squares normal equation derivation, R², Adjusted R², RMSE, and Polynomial feature expansion.</p>
+                    <div class="course-tags"><span class="tag">OLS Matrix</span><span class="tag">R-Squared</span><span class="tag">Normal Equation</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/05_regularization_bias_variance.html" class="course-card" data-lesson-id="05">
+                    <div class="course-card-top"><span class="course-number">COURSE 05</span><span class="course-duration">⏱️ 18 MIN</span></div>
+                    <h3>Regularization (Ridge/Lasso) & Bias-Variance</h3>
+                    <p>L2 Ridge penalty, L1 Lasso feature selection sparsity, ElasticNet, and navigating the Bias-Variance tradeoff curve.</p>
+                    <div class="course-tags"><span class="tag">Ridge L2</span><span class="tag">Lasso L1</span><span class="tag">Bias-Variance</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/06_logistic_classification_metrics.html" class="course-card" data-lesson-id="06">
+                    <div class="course-card-top"><span class="course-number">COURSE 06</span><span class="course-duration">⏱️ 17 MIN</span></div>
+                    <h3>Logistic Regression & ROC-AUC Metrics</h3>
+                    <p>Sigmoid odds ratios, Maximum Likelihood Estimation, ROC-AUC curves, Precision-Recall tradeoffs, and F1-score evaluation.</p>
+                    <div class="course-tags"><span class="tag">Logistic Sigmoid</span><span class="tag">ROC-AUC</span><span class="tag">F1-Score</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 3 -->
+        <section style="margin-top: 40px;">
+            <div class="track-header">
+                <div class="track-title"><span>Part 3: Ensemble Tree Algorithms & Clustering</span><span class="track-badge">3 MODULES</span></div>
+            </div>
+            <div class="course-grid">
+                <a href="courses/07_trees_random_forests.html" class="course-card" data-lesson-id="07">
+                    <div class="course-card-top"><span class="course-number">COURSE 07</span><span class="course-duration">⏱️ 18 MIN</span></div>
+                    <h3>Decision Trees & Random Forests</h3>
+                    <p>Shannon Entropy, Gini Impurity splits, Bootstrap Aggregation (Bagging), feature sub-sampling, and Out-of-Bag (OOB) error.</p>
+                    <div class="course-tags"><span class="tag">Gini Impurity</span><span class="tag">Random Forest</span><span class="tag">Bagging</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/08_gradient_boosting_xgboost.html" class="course-card" data-lesson-id="08">
+                    <div class="course-card-top"><span class="course-number">COURSE 08</span><span class="course-duration">⏱️ 22 MIN</span></div>
+                    <h3>Gradient Boosting & XGBoost Math</h3>
+                    <p>Sequential pseudo-residual tree fitting, 2nd-order Taylor expansions, shrinkage learning rates, and LightGBM histogram binning.</p>
+                    <div class="course-tags"><span class="tag">XGBoost</span><span class="tag">Taylor Expansion</span><span class="tag">LightGBM</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/09_unsupervised_clustering_kmeans.html" class="course-card" data-lesson-id="09">
+                    <div class="course-card-top"><span class="course-number">COURSE 09</span><span class="course-duration">⏱️ 20 MIN</span></div>
+                    <h3>Unsupervised Clustering: K-Means & DBSCAN</h3>
+                    <p>Lloyd's EM centroid optimization, Within-Cluster Sum of Squares (WCSS), Silhouette scores, and DBSCAN density clustering.</p>
+                    <div class="course-tags"><span class="tag ds">📊 Live Simulator</span><span class="tag">K-Means</span><span class="tag">DBSCAN</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PART 4 -->
+        <section style="margin-top: 40px;">
+            <div class="track-header">
+                <div class="track-title"><span>Part 4: Dimensionality, Time Series & MLOps</span><span class="track-badge">3 MODULES</span></div>
+            </div>
+            <div class="course-grid">
+                <a href="courses/10_dimensionality_reduction_pca.html" class="course-card" data-lesson-id="10">
+                    <div class="course-card-top"><span class="course-number">COURSE 10</span><span class="course-duration">⏱️ 18 MIN</span></div>
+                    <h3>Dimensionality Reduction: PCA & SVD</h3>
+                    <p>Covariance matrix eigendecomposition, Singular Value Decomposition (SVD), explained variance ratio scree plots, and t-SNE / UMAP manifolds.</p>
+                    <div class="course-tags"><span class="tag">PCA Eigendecomp</span><span class="tag">SVD</span><span class="tag">t-SNE</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/11_time_series_forecasting.html" class="course-card" data-lesson-id="11">
+                    <div class="course-card-top"><span class="course-number">COURSE 11</span><span class="course-duration">⏱️ 18 MIN</span></div>
+                    <h3>Time Series Forecasting (ARIMA & SARIMAX)</h3>
+                    <p>Augmented Dickey-Fuller stationarity tests, Autocorrelation (ACF) / PACF plots, differencing, and seasonal SARIMAX modeling.</p>
+                    <div class="course-tags"><span class="tag">ARIMA</span><span class="tag">ADF Stationarity</span><span class="tag">SARIMAX</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+                <a href="courses/12_mlops_pipelines_deployment.html" class="course-card" data-lesson-id="12">
+                    <div class="course-card-top"><span class="course-number">COURSE 12</span><span class="course-duration">⏱️ 20 MIN</span></div>
+                    <h3>MLOps Pipelines & Drift Monitoring</h3>
+                    <p>Scikit-Learn ColumnTransformer pipelines, MLflow experiment tracking, Data Drift (KS-Test), FastAPI inference endpoints, and Docker containers.</p>
+                    <div class="course-tags"><span class="tag">MLOps</span><span class="tag">FastAPI</span><span class="tag">Data Drift</span></div>
+                    <div class="course-footer"><span>Start Lesson →</span></div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="js/academy.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Sandbox — DarkAIs Data Science Academy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link ">Curriculum</a>
+            <a href="sandbox.html" class="nav-link active">📊 ML Sandbox</a>
+            <a href="calculator.html" class="nav-link ">🧮 Stats Calculator</a>
+            <a href="heatmap.html" class="nav-link ">🔥 Correlation Matrix</a>
+            <a href="sql.html" class="nav-link ">🐬 SQL Analytics</a>
+            <a href="prompts.html" class="nav-link ">🤖 DS Prompts</a>
+            <a href="downloads.html" class="nav-link ">📦 Python Scripts</a>
+            <a href="certificate.html" class="nav-link ">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')" title="Matrix Green"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')" title="Cyber Cyan"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')" title="Deep Violet"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')" title="FTMO Gold"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+            <div class="progress-badge">
+                <div class="bar"><div class="bar-fill" id="globalProgressBar" style="width: 0%;"></div></div>
+                <span id="globalProgressText">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-wrapper" style="padding: 30px 20px 20px;">
+        <div class="hero-content">
+            <span class="hero-tag">INTERACTIVE ML CANVAS</span>
+            <h1 class="hero-title">K-Means Clustering & <span class="glow">Regression Sandbox</span></h1>
+            <p class="hero-desc">Click on the canvas to place custom 2D data points, adjust cluster centroids (K), and watch Lloyd's Expectation-Maximization algorithm converge in real time.</p>
+        </div>
+    </div>
+
+    <div class="academy-container" style="max-width: 1280px;">
+        <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start;">
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px;">
+                <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--accent);">⚙️ Algorithm Mode</h3>
+                
+                <div style="margin-bottom: 14px;">
+                    <label style="font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">NUMBER OF CLUSTERS (K)</label>
+                    <select id="kVal" style="width: 100%; background: var(--bg-panel); color: var(--text-primary); border: 1px solid var(--border); padding: 8px; border-radius: var(--radius-sm);">
+                        <option value="2">K = 2 Clusters</option>
+                        <option value="3" selected>K = 3 Clusters</option>
+                        <option value="4">K = 4 Clusters</option>
+                        <option value="5">K = 5 Clusters</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">SAMPLE GENERATOR</label>
+                    <button id="genBlobsBtn" class="btn btn-outline" style="width: 100%; margin-bottom: 8px;">🎲 Generate Random Blobs</button>
+                    <button id="stepKmeansBtn" class="btn btn-primary" style="width: 100%;">▶ Run 1 Iteration Step</button>
+                    <button id="resetCanvasBtn" class="btn btn-outline" style="width: 100%; margin-top: 8px;">🔄 Clear Canvas</button>
+                </div>
+
+                <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; border-top: 1px solid var(--border); padding-top: 14px;">
+                    💡 <em>Click anywhere inside the dark canvas to manually add data points!</em>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h4 style="font-size: 13px; color: var(--text-secondary);">📊 Live 2D Cluster Space & Voronoi Partitions</h4>
+                    <span id="kmeansStatus" style="font-size: 11px; color: var(--accent);" class="mono">Ready (Click to add points)</span>
+                </div>
+                <canvas id="sandboxCanvas" width="800" height="420" style="width: 100%; height: 420px; background: #04070D; border: 1px solid var(--border); border-radius: 6px; cursor: crosshair;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="js/academy.js"></script>
+    <script>
+        const canvas = document.getElementById('sandboxCanvas');
+        const ctx = canvas.getContext('2d');
+        let points = [];
+        let centroids = [];
+        const COLORS = ['#00E676', '#00F0FF', '#FFB800', '#C084FC', '#FF3366'];
+
+        function initCentroids(k) {
+            centroids = [];
+            for (let i = 0; i < k; i++) {
+                centroids.push({
+                    x: Math.random() * (canvas.width - 100) + 50,
+                    y: Math.random() * (canvas.height - 100) + 50,
+                    color: COLORS[i % COLORS.length]
+                });
+            }
+        }
+
+        function generateBlobs() {
+            points = [];
+            const k = parseInt(document.getElementById('kVal').value);
+            initCentroids(k);
+
+            centroids.forEach((c, idx) => {
+                for (let i = 0; i < 25; i++) {
+                    points.push({
+                        x: c.x + (Math.random() - 0.5) * 120,
+                        y: c.y + (Math.random() - 0.5) * 120,
+                        cluster: idx
+                    });
+                }
+            });
+            draw();
+            playSound('ds');
+        }
+
+        function stepKMeans() {
+            if (points.length === 0) return;
+            const k = parseInt(document.getElementById('kVal').value);
+            if (centroids.length !== k) initCentroids(k);
+
+            // 1. Assign points to nearest centroid
+            points.forEach(p => {
+                let minD = Infinity;
+                let bestIdx = 0;
+                centroids.forEach((c, idx) => {
+                    let d = Math.hypot(p.x - c.x, p.y - c.y);
+                    if (d < minD) { minD = d; bestIdx = idx; }
+                });
+                p.cluster = bestIdx;
+            });
+
+            // 2. Update centroids
+            centroids.forEach((c, idx) => {
+                let assigned = points.filter(p => p.cluster === idx);
+                if (assigned.length > 0) {
+                    c.x = assigned.reduce((sum, p) => sum + p.x, 0) / assigned.length;
+                    c.y = assigned.reduce((sum, p) => sum + p.y, 0) / assigned.length;
+                }
+            });
+
+            document.getElementById('kmeansStatus').innerText = 'EM Centroid Update Step Completed.';
+            draw();
+            playSound('success');
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw points
+            points.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = p.cluster !== undefined ? COLORS[p.cluster % COLORS.length] : '#94A3B8';
+                ctx.fill();
+            });
+
+            // Draw centroids
+            centroids.forEach(c => {
+                ctx.beginPath();
+                ctx.arc(c.x, c.y, 11, 0, Math.PI * 2);
+                ctx.fillStyle = c.color;
+                ctx.shadowColor = c.color;
+                ctx.shadowBlur = 18;
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            });
+        }
+
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+            points.push({ x, y, cluster: 0 });
+            draw();
+            playSound('ds');
+        });
+
+        document.getElementById('genBlobsBtn').addEventListener('click', generateBlobs);
+        document.getElementById('stepKmeansBtn').addEventListener('click', stepKMeans);
+        document.getElementById('resetCanvasBtn').addEventListener('click', () => {
+            points = []; centroids = [];
+            document.getElementById('kmeansStatus').innerText = 'Canvas Cleared';
+            draw();
+        });
+        document.getElementById('kVal').addEventListener('change', () => {
+            initCentroids(parseInt(document.getElementById('kVal').value));
+            draw();
+        });
+
+        document.addEventListener('DOMContentLoaded', generateBlobs);
+    </script>
+</body>
+</html>
