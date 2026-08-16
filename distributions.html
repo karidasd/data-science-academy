@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Distributions Lab — DarkAIs Data Science Academy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="logo"><a href="index.html"><h1>📊 DARKAIS <span class="accent">DATA SCIENCE</span></h1></a></div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link">Curriculum</a>
+            <a href="sandbox.html" class="nav-link">📊 ML Sandbox</a>
+            <a href="distributions.html" class="nav-link active">📈 Distributions</a>
+            <a href="calculator.html" class="nav-link">🧮 Stats Calculator</a>
+            <a href="heatmap.html" class="nav-link">🔥 Correlation Matrix</a>
+            <a href="sql.html" class="nav-link">🐬 SQL Analytics</a>
+            <a href="prompts.html" class="nav-link">🤖 DS Prompts</a>
+            <a href="certificate.html" class="nav-link">🎓 Diploma</a>
+        </nav>
+        <div class="header-right">
+            <a href="https://github.com/karidasd/data-science-academy" target="_blank" class="header-star-btn">⭐ Star</a>
+            <button class="search-trigger-btn" id="searchTriggerBtn"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search <kbd>Ctrl+K</kbd></button>
+            <div class="theme-picker">
+                <div class="theme-dot matrix" onclick="setTheme('matrix')"></div>
+                <div class="theme-dot cyan" onclick="setTheme('cyan')"></div>
+                <div class="theme-dot purple" onclick="setTheme('purple')"></div>
+                <div class="theme-dot gold" onclick="setTheme('gold')"></div>
+            </div>
+            <button class="icon-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
+            <div class="progress-badge"><div class="bar"><div class="bar-fill" id="globalProgressBar"></div></div><span id="globalProgressText">0%</span></div>
+        </div>
+    </header>
+
+    <div class="hero-wrapper" style="padding: 30px 20px 20px;">
+        <div class="hero-content">
+            <span class="hero-tag">PROBABILITY DENSITY FUNCTIONS</span>
+            <h1 class="hero-title">Continuous & Discrete <span class="glow">Distributions Lab</span></h1>
+            <p class="hero-desc">Interactive Probability Density Functions (PDF) and Cumulative Distribution Functions (CDF). Adjust mean (μ), standard deviation (σ), lambda (λ), and degrees of freedom.</p>
+        </div>
+    </div>
+
+    <div class="academy-container" style="max-width: 1200px;">
+        <div style="display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start;">
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px;">
+                <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--accent);">⚙️ Distribution Settings</h3>
+                
+                <div style="margin-bottom: 14px;">
+                    <label style="font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">DISTRIBUTION FAMILY</label>
+                    <select id="distType" style="width: 100%; background: var(--bg-panel); color: var(--text-primary); border: 1px solid var(--border); padding: 8px; border-radius: var(--radius-sm);">
+                        <option value="gaussian" selected>Gaussian / Normal (μ, σ)</option>
+                        <option value="poisson">Poisson Process (λ)</option>
+                        <option value="exponential">Exponential Decay (λ)</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 14px;">
+                    <label style="font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">MEAN (μ) / LAMBDA (λ): <span id="param1Val" style="color:var(--accent);">0.0</span></label>
+                    <input type="range" id="param1" min="-3" max="3" step="0.2" value="0" style="width: 100%;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">STD DEV (σ): <span id="param2Val" style="color:var(--cyan);">1.0</span></label>
+                    <input type="range" id="param2" min="0.2" max="3" step="0.1" value="1" style="width: 100%;">
+                </div>
+
+                <button id="drawDistBtn" class="btn btn-primary" style="width: 100%;">📈 Render Density Curve</button>
+            </div>
+
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
+                <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;">📈 Probability Density Curve (PDF)</h4>
+                <canvas id="distCanvas" width="800" height="340" style="width: 100%; height: 340px; background: #04070D; border: 1px solid var(--border); border-radius: 6px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 DarkAIs Data Science Academy. Created by <a href="https://karidasd.github.io/" target="_blank" style="color:var(--accent); text-decoration:underline;">Dimitris Karydas</a> • <a href="https://github.com/karidasd/data-science-academy" target="_blank" style="color:#FFB800;">⭐ Star on GitHub</a></p>
+    </footer>
+    <script src="js/academy.js"></script>
+    <script>
+        const canvas = document.getElementById('distCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function normalPdf(x, mu, sigma) {
+            return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
+        }
+
+        function drawDistribution() {
+            const mu = parseFloat(document.getElementById('param1').value);
+            const sigma = parseFloat(document.getElementById('param2').value);
+            document.getElementById('param1Val').innerText = mu.toFixed(1);
+            document.getElementById('param2Val').innerText = sigma.toFixed(1);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width;
+            const h = canvas.height;
+            const padding = 30;
+
+            // Axes
+            ctx.strokeStyle = '#202D45';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padding, h - padding);
+            ctx.lineTo(w - padding, h - padding);
+            ctx.stroke();
+
+            // PDF Curve
+            ctx.beginPath();
+            const xMin = -5, xMax = 5;
+            for (let i = 0; i <= w - padding * 2; i++) {
+                const px = padding + i;
+                const xVal = xMin + (i / (w - padding * 2)) * (xMax - xMin);
+                const yVal = normalPdf(xVal, mu, sigma);
+                const py = (h - padding) - (yVal * (h - padding * 2) * 1.8);
+
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = '#00E676';
+            ctx.lineWidth = 3;
+            ctx.shadowColor = '#00E676';
+            ctx.shadowBlur = 12;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+        }
+
+        ['param1', 'param2', 'distType'].forEach(id => {
+            document.getElementById(id).addEventListener('input', drawDistribution);
+        });
+        document.getElementById('drawDistBtn').addEventListener('click', () => {
+            drawDistribution();
+            playSound('ds');
+        });
+        document.addEventListener('DOMContentLoaded', drawDistribution);
+    </script>
+</body>
+</html>
